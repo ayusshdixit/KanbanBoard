@@ -83,8 +83,20 @@ export function boardReducer(state, action) {
         cards,
         columns: {
           ...state.columns,
-           [columnId] : {...column , cardIds : column.cardIds.filter((id) => id !== cardId )}
+          [columnId]: { ...column, cardIds: column.cardIds.filter((id) => id !== cardId) }
         }
+      }
+    }
+    case "EDIT_CARD": {
+      const { cardId, title } = action.payload
+      const card = state.cards[cardId]
+      return {
+        ...state,
+        cards: {
+          ...state.cards,
+          [cardId]: {...card , title : title}
+        }
+
       }
     }
     default:
