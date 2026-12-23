@@ -1,4 +1,7 @@
 // Column.jsx: defines Column, and passes column.id down
+
+import Card from './Card'
+
 export default function Column({ column, cards }) {
   return (
     <div className="w-72 shrink-0 rounded-xl bg-neutral-100 p-3">

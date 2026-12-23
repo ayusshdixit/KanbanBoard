@@ -94,11 +94,12 @@ export function boardReducer(state, action) {
         ...state,
         cards: {
           ...state.cards,
-          [cardId]: {...card , title : title}
+          [cardId]: { ...card, title }
         }
 
       }
     }
+
     default:
       return state
   }
