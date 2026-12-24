@@ -1,6 +1,6 @@
-import Board from "./components/Board"
-import { initialState } from "./state/initialState"
-import { BoardProvider } from "./context/BoardContext"
+
+import Board from "./components/Board";
+import { BoardProvider } from "./context/BoardContext";
 
 export default function App() {
   return (
@@ -9,7 +9,5 @@ export default function App() {
         <Board />
       </BoardProvider>
     </div>
-  )
+  );
 }
-
-

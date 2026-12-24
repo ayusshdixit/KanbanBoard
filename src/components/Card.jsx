@@ -46,6 +46,44 @@ export default function Card({ card, columnId }) {
       >
         ✕
       </button>
+      <button
+        type="button"
+        onClick={() => {
+          const columnOrder = ["todo", "progress", "done"]
+          const currentIndex = columnOrder.indexOf(columnId)
+          const nextColumnId = columnOrder[currentIndex + 1];
+
+          if (currentIndex === columnOrder.length - 1) return;
+
+          dispatch({
+            type: "MOVE_CARD",
+            payload: { cardId: card.id, fromColumnId: columnId, toColumnId: nextColumnId, toIndex: 0 },
+          })
+
+        }
+        }
+      >
+        →
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          const columnOrder = ["todo", "progress", "done"]
+          const currentIndex = columnOrder.indexOf(columnId)
+          const nextColumnId = columnOrder[currentIndex - 1];
+
+          if (currentIndex === 0) return;
+
+          dispatch({
+            type: "MOVE_CARD",
+            payload: { cardId: card.id, fromColumnId: columnId, toColumnId: nextColumnId, toIndex: 0 },
+          })
+
+        }
+        }
+      >
+      ←
+      </button>
     </div>
   );
 }

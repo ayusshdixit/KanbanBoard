@@ -1,6 +1,8 @@
 // Column.jsx: defines Column, and passes column.id down
 
 import Card from './Card'
+import AddCardForm from './AddCardForm';
+
 
 export default function Column({ column, cards }) {
   return (
